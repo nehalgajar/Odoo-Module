@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_ak_translation_auto_sync_form" model="ir.ui.view">
+        <field name="name">translation.auto.sync.form</field>
+        <field name="model">translation.auto.sync</field>
+        <field name="arch" type="xml">
+            <form string="Auto Sync Module Translations">
+                <group>
+                    <field name="lang_ids" widget="many2many_tags" required="1"/>
+                    <field name="module_ids" widget="many2many_tags" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object" class="btn-primary"
+                        confirm="Are you sure you want to create/update PO files in selected modules?"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ak_translation_auto_sync" model="ir.actions.act_window">
+        <field name="name">Auto Sync Module Translations</field>
+        <field name="res_model">translation.auto.sync</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_ak_translation_auto_sync"
+        name="Auto Sync Module Translations"
+        parent="base.menu_translation_app"
+        action="action_ak_translation_auto_sync"
+        sequence="90"
+        groups="base.group_system"
+    />
+
+</odoo>

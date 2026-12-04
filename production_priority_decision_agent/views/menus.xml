@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Application Menu -->
+    <menuitem id="menu_ai_priority_root"
+              name="Production Priority Decision Agent"
+              web_icon="production_priority_decision_agent,static/description/icon.png"
+              sequence="5"/>
+</odoo>

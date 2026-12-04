@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_mo_priority_recommendation_form" model="ir.ui.view">
+        <field name="name">ai.mo.priority.recommendation.form</field>
+        <field name="model">ai.mo.priority.recommendation</field>
+        <field name="arch" type="xml">
+            <form string="Recommendation">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-success" invisible="state != 'pending'"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-danger" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="analysis_id" readonly="1"/>
+                            <field name="production_id" readonly="1"/>
+                            <field name="product_id"/>
+                            <field name="rank" readonly="1"/>
+                            <field name="is_top_recommendation" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="priority_score" readonly="1"/>
+                            <field name="confidence_score" readonly="1"/>
+                            <field name="status" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reasoning">
+                            <field name="reasoning" readonly="1"/>
+                        </page>
+                        <page string="Business Impact">
+                            <field name="business_impact" readonly="1"/>
+                        </page>
+                        <page string="Risks &amp; Warnings">
+                            <group>
+                                <field name="risks" readonly="1"/>
+                                <field name="warnings" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_mo_priority_recommendation_tree" model="ir.ui.view">
+        <field name="name">ai.mo.priority.recommendation.tree</field>
+        <field name="model">ai.mo.priority.recommendation</field>
+        <field name="arch" type="xml">
+            <list string="Priority Queue" default_order="rank asc, priority_score desc">
+                <field name="rank"/>
+                <field name="production_id"/>
+                <field name="product_id"/>
+                <field name="priority_score"/>
+                <field name="confidence_score"/>
+                <field name="status"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ai_mo_priority_recommendation" model="ir.actions.act_window">
+        <field name="name">Priority Queue</field>
+        <field name="res_model">ai.mo.priority.recommendation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Priority Queue -->
+    <!--
+    <menuitem id="menu_ai_priority_queue"
+              name="Priority Queue"
+              parent="menu_ai_priority_root"
+              action="action_ai_mo_priority_recommendation"
+              sequence="20"/>
+    -->
+
+    <record id="view_ai_mo_priority_feedback_tree" model="ir.ui.view">
+        <field name="name">ai.mo.priority.feedback.tree</field>
+        <field name="model">ai.mo.priority.feedback</field>
+        <field name="arch" type="xml">
+            <list string="Decision History" create="0">
+                <field name="create_date"/>
+                <field name="production_id"/>
+                <field name="decision"/>
+                <field name="user_id"/>
+                <field name="feedback_notes"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ai_mo_priority_feedback" model="ir.actions.act_window">
+        <field name="name">Decision History</field>
+        <field name="res_model">ai.mo.priority.feedback</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Decision History -->
+    <!--
+    <menuitem id="menu_ai_priority_history"
+              name="Decision History"
+              parent="menu_ai_priority_root"
+              action="action_ai_mo_priority_feedback"
+              sequence="40"/>
+    -->
+</odoo>

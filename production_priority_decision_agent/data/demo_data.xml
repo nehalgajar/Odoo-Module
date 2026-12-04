@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Any initial sequence or parameters -->
+        <record id="seq_ai_mo_priority_analysis" model="ir.sequence">
+            <field name="name">AI MO Analysis</field>
+            <field name="code">ai.mo.priority.analysis</field>
+            <field name="prefix">AI-MO-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

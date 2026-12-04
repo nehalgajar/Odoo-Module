@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_mo_priority_analysis_user,ai.mo.priority.analysis.user,model_ai_mo_priority_analysis,group_ai_priority_user,1,1,1,0
+access_ai_mo_priority_analysis_manager,ai.mo.priority.analysis.manager,model_ai_mo_priority_analysis,group_ai_priority_manager,1,1,1,1
+access_ai_mo_priority_recommendation_user,ai.mo.priority.recommendation.user,model_ai_mo_priority_recommendation,group_ai_priority_user,1,1,1,0
+access_ai_mo_priority_recommendation_manager,ai.mo.priority.recommendation.manager,model_ai_mo_priority_recommendation,group_ai_priority_manager,1,1,1,1
+access_ai_mo_priority_action_user,ai.mo.priority.action.user,model_ai_mo_priority_action,group_ai_priority_user,1,1,1,0
+access_ai_mo_priority_action_manager,ai.mo.priority.action.manager,model_ai_mo_priority_action,group_ai_priority_manager,1,1,1,1
+access_ai_mo_priority_feedback_user,ai.mo.priority.feedback.user,model_ai_mo_priority_feedback,group_ai_priority_user,1,1,1,0
+access_ai_mo_priority_feedback_manager,ai.mo.priority.feedback.manager,model_ai_mo_priority_feedback,group_ai_priority_manager,1,1,1,1
+access_analyze_mo_wizard_user,analyze.mo.wizard.user,model_analyze_mo_wizard,group_ai_priority_user,1,1,1,1
+access_analyze_mo_wizard_manager,analyze.mo.wizard.manager,model_analyze_mo_wizard,group_ai_priority_manager,1,1,1,1
+access_ai_mo_priority_dashboard_user,ai.mo.priority.dashboard.user,model_ai_mo_priority_dashboard,group_ai_priority_user,1,1,1,1
+access_ai_mo_priority_dashboard_manager,ai.mo.priority.dashboard.manager,model_ai_mo_priority_dashboard,group_ai_priority_manager,1,1,1,1

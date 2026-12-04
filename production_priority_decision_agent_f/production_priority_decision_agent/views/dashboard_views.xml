@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- True Client Action Dashboard -->
+    <record id="action_ai_priority_dashboard_client" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">ai_priority_client_action</field>
+    </record>
+
+    <menuitem id="menu_ai_priority_dashboard"
+              name="Dashboard"
+              parent="menu_ai_priority_root"
+              action="action_ai_priority_dashboard_client"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ai.mo.priority</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Priority Agent" string="AI Priority Agent" name="production_priority_decision_agent" groups="base.group_system">
+                    <block title="AI Configuration" name="ai_mo_priority_setting_container">
+                        <setting id="enable_ai" string="Enable AI Priority Agent" help="Activate AI assistance for MO prioritization">
+                            <field name="use_ai_priority"/>
+                        </setting>
+                        <setting id="ai_provider" string="AI Provider" help="Select the AI service provider">
+                            <field name="ai_provider"/>
+                        </setting>
+                        <setting id="ai_api_key" string="API Key" help="Your API Key">
+                            <field name="ai_api_key" password="True"/>
+                        </setting>
+                        <setting id="ai_model_name" string="Model Name" help="The model identifier">
+                            <field name="ai_model_name"/>
+                        </setting>
+                        <!-- <setting id="ai_temperature" string="Temperature" help="AI temperature setting (0.0 - 1.0)">
+                            <field name="ai_temperature"/>
+                        </setting> -->
+                        <setting id="ai_max_tokens" string="Maximum Tokens" help="Max tokens for response">
+                            <field name="ai_max_tokens"/>
+                        </setting>
+                        <setting id="ai_prompt_template" string="Prompt Template" help="Base prompt instruction for AI">
+                            <field name="ai_prompt_template" widget="text"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ai_priority_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module' : 'production_priority_decision_agent', 'bin_size': False}</field>
+    </record>
+
+    <!-- Settings Menu -->
+    <menuitem id="menu_ai_priority_settings"
+              name="Settings"
+              parent="menu_ai_priority_root"
+              action="action_ai_priority_config_settings"
+              groups="base.group_system"
+              sequence="100"/>
+</odoo>

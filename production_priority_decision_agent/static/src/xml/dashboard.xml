@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="production_priority_decision_agent.DashboardMain" owl="1">
+        <div class="d-flex w-100" style="min-height: 100vh; background-color: #f4f6fb; font-family: 'Inter', sans-serif;">
+            
+            <style>
+                /* Sidebar Styles */
+                .custom-sidebar { width: 280px; background: white; border-right: 1px solid #e5e7eb; padding: 24px 20px; display: flex; flex-direction: column; flex-shrink: 0; }
+                .sidebar-logo-container { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+                .sidebar-logo { width: 48px; height: 48px; background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; box-shadow: 0 4px 10px rgba(99,102,241,0.2); }
+                .sidebar-title { font-weight: 800; font-size: 16px; color: #111827; line-height: 1.2; }
+                
+                .sidebar-nav { flex-grow: 1; }
+                .nav-item { display: flex; align-items: center; padding: 12px 16px; margin-bottom: 8px; border-radius: 10px; cursor: pointer; color: #4b5563; font-weight: 600; transition: all 0.2s; }
+                .nav-item:hover { background-color: #f3f4f6; color: #111827; }
+                .nav-item.active { background-color: #faf5ff; color: #6366f1; }
+                .nav-item i { width: 24px; font-size: 18px; text-align: center; margin-right: 12px; }
+                
+                .help-box { background-color: #f9fafb; border: 1px solid #f3f4f6; border-radius: 12px; padding: 20px; margin-top: auto; }
+                .help-title { font-weight: 700; font-size: 14px; color: #111827; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+                .help-text { font-size: 12px; color: #6b7280; line-height: 1.5; margin-bottom: 16px; }
+                .help-link { font-size: 13px; font-weight: 600; color: #6366f1; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+                .help-link:hover { color: #4f46e5; }
+
+                /* Main Content Styles */
+                .dashboard-content { flex-grow: 1; padding: 32px 40px; overflow-y: auto; height: 100vh; }
+                .header-title { font-size: 28px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+                .header-subtitle { font-size: 14px; color: #6b7280; margin-bottom: 32px; }
+                .kpi-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); display: flex; align-items: center; }
+                .kpi-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 16px; flex-shrink: 0; }
+                .kpi-title { font-size: 13px; font-weight: 600; color: #6b7280; text-transform: uppercase; margin-bottom: 4px; }
+                .kpi-value { font-size: 32px; font-weight: 800; color: #111827; line-height: 1; }
+                .rec-card { background: white; border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); overflow: hidden; position: relative; }
+                .rec-border-left { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%); }
+                .mo-badge { background: #6366f1; color: white; width: 48px; height: 56px; border-radius: 0 0 24px 24px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-right: 24px; margin-top: -24px; }
+                .metric-box { padding: 12px 0; }
+                .metric-label { font-size: 12px; color: #9ca3af; text-transform: uppercase; font-weight: 600; }
+                .metric-value-score { font-size: 24px; font-weight: 800; color: #10b981; }
+                .queue-container { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); height: 100%; }
+            </style>
+
+            <!-- Custom Sidebar -->
+            <div class="custom-sidebar">
+                <div class="sidebar-logo-container">
+                    <div class="sidebar-logo"><i class="fa fa-robot"></i></div>
+                    <div class="sidebar-title">Production<br/>Priority Decision<br/>Agent</div>
+                </div>
+                
+                <div class="sidebar-nav">
+                    <div t-attf-class="nav-item {{ state.activeTab === 'dashboard' ? 'active' : '' }}" t-on-click="() => this.setTab('dashboard')"><i class="fa fa-home"></i> Dashboard</div>
+                    <div t-attf-class="nav-item {{ state.activeTab === 'ai' ? 'active' : '' }}" t-on-click="() => this.setTab('ai')"><i class="fa fa-bolt"></i> AI Recommendations</div>
+                    <div t-attf-class="nav-item {{ state.activeTab === 'settings' ? 'active' : '' }}" t-on-click="() => this.setTab('settings')"><i class="fa fa-cog"></i> Settings</div>
+                </div>
+
+                <div class="help-box">
+                    <div class="help-title"><div class="sidebar-logo" style="width: 24px; height: 24px; font-size: 12px; border-radius: 6px;"><i class="fa fa-question"></i></div> Need Help?</div>
+                    <div class="help-text">Learn how AI helps you prioritize Manufacturing Orders based on live data.</div>
+                    <div class="help-link">View Guide <i class="fa fa-arrow-right"></i></div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="dashboard-content">
+                <t t-if="state.activeTab === 'dashboard'">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-8">
+                            <div class="header-title">Dashboard</div>
+                            <div class="header-subtitle">AI-powered priority recommendation for Manufacturing Orders</div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn fw-bold px-4 py-2 rounded-pill shadow-sm text-white" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); border: none;" t-on-click="runAnalysis">
+                                <i class="fa fa-magic me-2"></i>Run AI Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Row -->
+                    <div class="row g-4 mb-5">
+                        <div class="col">
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #eff6ff; color: #3b82f6;"><i class="fa fa-file-text-o"></i></div>
+                                <div>
+                                    <div class="kpi-title">Open MOs</div>
+                                    <div class="kpi-value"><t t-esc="state.stats.open_mos || 0"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #f0fdf4; color: #22c55e;"><i class="fa fa-check-circle-o"></i></div>
+                                <div>
+                                    <div class="kpi-title">Ready to Execute</div>
+                                    <div class="kpi-value"><t t-esc="state.stats.ready_mos || 0"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="kpi-card">
+                                <div class="kpi-icon" style="background: #fefce8; color: #eab308;"><i class="fa fa-cubes"></i></div>
+                                <div>
+                                    <div class="kpi-title">Waiting Material</div>
+                                    <div class="kpi-value"><t t-esc="state.stats.waiting_mat || 0"/></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Row -->
+                    <div class="row g-4">
+                        <!-- Top Recommendation -->
+                        <div class="col-lg-7">
+                            <h4 class="mb-3 text-primary fw-bold" style="color: #6366f1 !important;">Execute First (AI Recommendation)</h4>
+                            
+                            <t t-if="state.queue and state.queue.length > 0">
+                                <t t-foreach="state.queue" t-as="item" t-key="item.id">
+                                    <div class="rec-card mb-4">
+                                        <div class="rec-border-left"></div>
+                                        <div class="p-4 d-flex border-bottom" style="cursor: pointer;" t-on-click="() => this.openMO(item.mo_id)">
+                                            <div class="mo-badge"><t t-esc="item.rank"/></div>
+                                            <div class="flex-grow-1">
+                                                <h1 class="fw-bolder mb-0 text-dark"><t t-esc="item.name"/></h1>
+                                                <p class="text-muted"><t t-esc="item.product"/></p>
+                                                
+                                                <div class="d-flex gap-5 mt-4">
+                                                    <div class="metric-box">
+                                                        <div class="metric-label">Priority Score</div>
+                                                        <div class="metric-value-score"><t t-esc="item.score"/>/100</div>
+                                                    </div>
+                                                    <div class="metric-box">
+                                                        <div class="metric-label">Confidence</div>
+                                                        <div class="metric-value-score" style="color: #3b82f6;"><t t-esc="item.confidence || 90"/>%</div>
+                                                    </div>
+                                                    <div class="metric-box">
+                                                        <div class="metric-label">Status</div>
+                                                        <div class="metric-value-score" style="color: #6366f1;"><t t-esc="item.status"/></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="p-4" style="background: #fafaf9; white-space: pre-wrap; font-size: 14px; color: #000000 !important;">
+                                            <h6 class="fw-bold text-dark mb-3">Why AI recommends this MO:</h6>
+                                            
+                                            <t t-if="item.reasons_list and item.reasons_list.length > 0">
+                                                <div class="mb-4 p-3 rounded" style="background-color: #fdf2f8; border: 1px solid #fbcfe8;">
+                                                    <t t-foreach="item.reasons_list" t-as="reason" t-key="reason">
+                                                        <div class="d-flex align-items-start mb-2">
+                                                            <div class="rounded-circle d-flex align-items-center justify-content-center me-3 mt-1" style="width: 24px; height: 24px; background-color: #db2777; color: white; flex-shrink: 0;">
+                                                                <i class="fa fa-check" style="font-size: 12px;"></i>
+                                                            </div>
+                                                            <div class="text-dark fw-bold" style="font-size: 15px; color: #be185d !important;"><t t-esc="reason"/></div>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </t>
+                                            
+                                            <t t-esc="item.reasoning"/>
+                                            
+                                            <t t-set="mo_actions" t-value="this.getActionsForMO(item, item_index)"/>
+                                            <t t-if="mo_actions and mo_actions.length > 0">
+                                                <div class="mt-4 p-3 rounded" style="background-color: #eff6ff; border: 1px solid #bfdbfe;">
+                                                    <h6 class="fw-bold mb-3" style="color: #1e3a8a;"><i class="fa fa-cogs me-2"></i>Suggested Actions for <t t-esc="item.name"/>:</h6>
+                                                    <ul class="list-unstyled mb-0">
+                                                        <t t-foreach="mo_actions" t-as="action" t-key="action.desc">
+                                                            <li class="mb-2 d-flex align-items-start">
+                                                                <i class="fa fa-arrow-right me-2 mt-1" style="color: #3b82f6;"></i>
+                                                                <div style="color: #1e40af;">
+                                                                    <strong><t t-esc="action.type"/>:</strong> <t t-esc="action.desc"/>
+                                                                </div>
+                                                            </li>
+                                                        </t>
+                                                    </ul>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <div class="rec-card h-100 d-flex flex-column align-items-center justify-content-center p-5 text-muted">
+                                    <i class="fa fa-magic fa-3x mb-3 text-light"></i>
+                                    <h4>No Recommendations Available</h4>
+                                    <p>Run the AI Analysis to generate intelligent priority recommendations.</p>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Priority Queue -->
+                        <div class="col-lg-5">
+                            <div class="queue-container">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h4 class="fw-bold mb-0 text-dark">Priority Queue</h4>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between text-muted fw-bold border-bottom pb-2 mb-3" style="font-size: 13px;">
+                                    <div style="width: 40px;">Rank</div>
+                                    <div class="flex-grow-1">MO Reference</div>
+                                    <div style="width: 80px; text-align: center;">Score</div>
+                                    <div style="width: 80px; text-align: right;">Status</div>
+                                </div>
+                                
+                                <t t-foreach="state.queue" t-as="item" t-key="item.id">
+                                    <div class="d-flex align-items-center w-100 py-3 border-bottom" style="cursor: pointer;" t-on-click="() => this.openMO(item.mo_id)">
+                                        <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold me-3" style="width: 28px; height: 28px; background: #facc15; font-size: 13px;">
+                                            <t t-esc="item.rank"/>
+                                        </div>
+                                        <div class="fw-bold text-primary flex-grow-1" style="font-size: 14px;">
+                                            <t t-esc="item.name"/>
+                                        </div>
+                                        <div class="text-success fw-bold" style="width: 80px; text-align: center; font-size: 15px;">
+                                            <t t-esc="item.score"/>
+                                        </div>
+                                        <div style="width: 80px; text-align: right;">
+                                            <span t-attf-class="badge rounded-pill {{ item.status == 'READY' ? 'bg-success' : 'bg-warning' }}" style="font-size: 11px;">
+                                                <t t-esc="item.status"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- (Queue Tab Removed) -->
+
+                <!-- AI Recommendations Tab -->
+                <t t-if="state.activeTab === 'ai'">
+                    <div class="header-title mb-2">Deep AI Analysis</div>
+                    <div class="header-subtitle mb-4">In-depth reasoning for all priority recommendations</div>
+                    
+                    <t t-if="state.queue and state.queue.length > 0">
+                        <t t-foreach="state.queue" t-as="item" t-key="item.id">
+                            <div class="rec-card w-100 mb-5">
+                                <div class="rec-border-left"></div>
+                                <div class="p-5 d-flex border-bottom align-items-center" style="cursor: pointer;" t-on-click="() => this.openMO(item.mo_id)">
+                                    <div class="mo-badge shadow" style="width: 72px; height: 84px; font-size: 36px; margin-right: 32px;"><t t-esc="item.rank"/></div>
+                                    <div class="flex-grow-1">
+                                        <h1 class="fw-bolder mb-1 text-dark" style="font-size: 2.5rem;"><t t-esc="item.name"/></h1>
+                                        <h4 class="text-muted mb-0"><t t-esc="item.product"/></h4>
+                                        
+                                        <div class="d-flex gap-5 mt-5 bg-light p-4 rounded-4 w-75">
+                                            <div class="metric-box m-0 p-0">
+                                                <div class="metric-label">Priority Score</div>
+                                                <div class="metric-value-score" style="font-size: 32px;"><t t-esc="item.score"/>/100</div>
+                                            </div>
+                                            <div class="metric-box m-0 p-0 border-start ps-5">
+                                                <div class="metric-label">Confidence Level</div>
+                                                <div class="metric-value-score" style="color: #3b82f6; font-size: 32px;"><t t-esc="item.confidence || 90"/>%</div>
+                                            </div>
+                                            <div class="metric-box m-0 p-0 border-start ps-5">
+                                                <div class="metric-label">Current Status</div>
+                                                <div class="metric-value-score" style="color: #6366f1; font-size: 32px;"><t t-esc="item.status"/></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-5" style="background: #fafaf9; white-space: pre-wrap; font-size: 16px; color: #111827 !important; line-height: 1.8;">
+                                    <h5 class="fw-bolder text-dark mb-4 d-flex align-items-center"><i class="fa fa-comment-o text-primary me-3"></i> Comprehensive AI Reasoning:</h5>
+                                    
+                                    <t t-if="item.reasons_list and item.reasons_list.length > 0">
+                                        <div class="mb-4 p-4 rounded" style="background-color: #fdf2f8; border: 1px solid #fbcfe8;">
+                                            <t t-foreach="item.reasons_list" t-as="reason" t-key="reason">
+                                                <div class="d-flex align-items-start mb-3">
+                                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3 mt-1" style="width: 28px; height: 28px; background-color: #db2777; color: white; flex-shrink: 0;">
+                                                        <i class="fa fa-check" style="font-size: 14px;"></i>
+                                                    </div>
+                                                    <div class="text-dark fw-bold" style="font-size: 16px; color: #be185d !important;"><t t-esc="reason"/></div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    
+                                    <div class="p-4 bg-white rounded-3 shadow-sm border border-light">
+                                        <t t-esc="item.reasoning"/>
+                                    </div>
+                                    
+                                    <t t-set="mo_actions_ai" t-value="this.getActionsForMO(item, item_index)"/>
+                                    <t t-if="mo_actions_ai and mo_actions_ai.length > 0">
+                                        <h5 class="fw-bolder mb-4 mt-5 d-flex align-items-center" style="color: #1e3a8a;"><i class="fa fa-cogs me-3"></i>Recommended Actions for <t t-esc="item.name"/>:</h5>
+                                        <div class="row g-4">
+                                            <t t-foreach="mo_actions_ai" t-as="action" t-key="action.desc">
+                                                <div class="col-md-6">
+                                                    <div class="p-4 rounded-3 shadow-sm border h-100 d-flex flex-column" style="background-color: #eff6ff; border-color: #bfdbfe !important;">
+                                                        <span class="badge align-self-start mb-2" style="font-size: 14px; background-color: #3b82f6;"><t t-esc="action.type"/></span>
+                                                        <span style="color: #1e40af;"><t t-esc="action.desc"/></span>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <div class="rec-card w-100 d-flex flex-column align-items-center justify-content-center p-5 text-muted" style="height: 500px;">
+                            <i class="fa fa-magic fa-4x mb-4 text-light"></i>
+                            <h3 class="fw-bold">No Recommendation Available</h3>
+                            <p class="fs-5">Run the AI Analysis to generate intelligent priority recommendations.</p>
+                            <button class="btn fw-bold px-4 py-2 rounded-pill mt-3 shadow-sm text-white" style="background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%); border: none;" t-on-click="runAnalysis">
+                                <i class="fa fa-magic me-2"></i>Run AI Analysis Now
+                            </button>
+                        </div>
+                    </t>
+                </t>
+
+                <!-- (History Tab Removed) -->
+
+                <!-- Settings Tab -->
+                <t t-if="state.activeTab === 'settings'">
+                    <div class="header-title mb-4">Agent Configuration</div>
+                    <div class="queue-container" style="max-width: 600px;">
+                        <h5 class="fw-bold border-bottom pb-3 mb-4">Model Preferences</h5>
+                        <div class="mb-4">
+                            <label class="fw-bold text-dark mb-2 fs-6">AI Model Provider</label>
+                            <select class="form-select form-select-lg bg-light border-0 shadow-sm" style="font-size: 15px;">
+                                <option>Gemini 1.5 Pro</option>
+                                <option>Gemini 1.5 Flash</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="fw-bold text-dark mb-2 fs-6">Confidence Threshold</label>
+                            <p class="text-muted small mb-2">Minimum confidence score required to auto-execute an order.</p>
+                            <input type="range" class="form-range" value="85" />
+                            <div class="d-flex justify-content-between text-muted small fw-bold mt-1">
+                                <span>0%</span>
+                                <span>85%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                        <hr class="my-4"/>
+                        <div class="d-flex justify-content-end">
+                            <button class="btn btn-primary fw-bold px-5 py-2 rounded-pill shadow-sm" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); border: none;">
+                                Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

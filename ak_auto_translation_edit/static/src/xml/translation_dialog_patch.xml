@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ak_auto_translation_edit.TranslationDialogPatch" t-inherit="web.TranslationDialog" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='footer']/button[1]" position="before">
+            <button class="btn btn-secondary" t-on-click="onAutoTranslate">Auto Translate</button>
+        </xpath>
+    </t>
+</templates>
